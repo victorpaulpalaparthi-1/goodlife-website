@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Emergency | Dr. Sugandha Vijayawada</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        tailwind.config = { theme: { extend: { colors: { brandTeal: '#008080', brandCharcoal: '#333333' } } } }
+    </script>
+</head>
+<body class="bg-slate-50">
+    <div class="container mx-auto px-4 py-20">
+        <div class="max-w-4xl mx-auto bg-white shadow-2xl rounded-[40px] overflow-hidden flex flex-col md:flex-row">
+            <div class="md:w-1/2 bg-brandTeal p-12 text-white">
+                <h1 class="text-3xl font-bold mb-8 italic uppercase">Emergency Ready</h1>
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <i class="fas fa-map-marker-alt text-xl"></i>
+                        <p>Behind City Neuro Center, Near Pushpa Hotel, Suryaraopeta, Vijayawada 520002</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <i class="fas fa-clock text-xl"></i>
+                        <p>10:00 AM - 3:00 PM <br> 5:00 PM - 8:00 PM</p>
+                    </div>
+                    <div class="flex gap-4">
+                        <i class="fas fa-phone-alt text-xl"></i>
+                        <p class="font-bold text-2xl">9676084740</p>
+                    </div>
+                </div>
+            </div>
+            <div class="md:w-1/2 p-12">
+                <h2 class="text-2xl font-bold mb-6">Direct Appointment</h2>
+                <form onsubmit="return validateContact(event)" class="space-y-4">
+                    <input type="text" id="cname" placeholder="Name" class="w-full border-b-2 border-slate-200 p-3 outline-none focus:border-brandTeal" required>
+                    <input type="tel" id="cphone" placeholder="10-Digit Mobile" class="w-full border-b-2 border-slate-200 p-3 outline-none focus:border-brandTeal" required>
+                    <textarea placeholder="Message" class="w-full border-b-2 border-slate-200 p-3 outline-none focus:border-brandTeal"></textarea>
+                    <button class="w-full bg-brandCharcoal text-white py-4 rounded-full font-bold">SEND ON WHATSAPP</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script>
+        function validateContact(e) {
+            e.preventDefault();
+            const phone = document.getElementById('cphone').value;
+            const name = document.getElementById('cname').value;
+            if(!/^\d{10}$/.test(phone)) { alert("Enter valid 10-digit phone."); return false; }
+            window.location.href = `https://wa.me/919676084740?text=ContactRequest%20from%20${name}%20Phone%20${phone}`;
+        }
+    </script>
+</body>
+</html>
